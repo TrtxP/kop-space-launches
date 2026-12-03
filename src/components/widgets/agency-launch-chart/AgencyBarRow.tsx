@@ -23,7 +23,7 @@ function AgencyBarRow({
   // Захист від NaN/Infinity та виходу за межі 0–100%
   const percentage = Number.isFinite(rawPercentage) ? Math.min(100, Math.max(0, rawPercentage)) : 0
   const buttonClass =
-    'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded px-2.5 py-0.5 text-xs font-mono font-medium hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent transition-colors'
+    'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded px-2.5 py-0.5 text-xs font-mono font-medium hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-transparent dark:disabled:hover:bg-transparent transition-[background-color,color]'
 
   return (
     <div className="border-b border-slate-100 dark:border-slate-800 pb-2 last:border-b-0 last:pb-0">

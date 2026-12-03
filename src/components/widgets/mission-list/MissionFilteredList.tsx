@@ -15,7 +15,7 @@ function MissionFilteredList({ missions }: MissionFilteredListProps) {
         <li
           key={mission.id}
           className="grid grid-cols-[minmax(0,1fr)_auto] items-start rounded-lg border
-            border-slate-200 bg-white transition-colors hover:border-blue-500
+            border-slate-200 bg-white transition-[background-color,color] hover:border-blue-500
             focus-within:border-blue-500 dark:border-slate-800 dark:bg-slate-900
             dark:hover:border-blue-500 dark:focus-within:border-blue-500"
         >

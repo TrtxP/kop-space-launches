@@ -12,7 +12,7 @@ interface MissionListContainerProps {
 
 function MissionListContainer({ missions, loadedCount, status }: MissionListContainerProps) {
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 shadow-sm transition-colors">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 shadow-sm transition-[background-color,color]">
       <h2 className="font-semibold mb-2 text-slate-900 dark:text-slate-100">Місії</h2>
       {status === 'loading' && (
         <LoadingMessage message="Завантаження даних..." />
