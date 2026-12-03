@@ -1,3 +1,13 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --chart-text: #475569;
+    --chart-tooltip-bg: #ffffff;
+}
+
+:root.dark {
+    --chart-text: #cbd5e1;
+    --chart-tooltip-bg: #0f172a;
+}

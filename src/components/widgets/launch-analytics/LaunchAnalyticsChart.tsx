@@ -53,7 +53,7 @@ function LaunchAnalyticsChart({ data, type, dark }: LaunchAnalyticsChartProps) {
               contentStyle={tooltipStyle}
               labelStyle={{ color: textColor }}
             />
-            <Bar dataKey="count" name="Місії" fill="#3b82f6" />
+            <Bar dataKey="count" name="Місії" fill="#3b82f6" isAnimationActive={false} />
           </BarChart>
         ) : (
           <PieChart>
@@ -63,6 +63,7 @@ function LaunchAnalyticsChart({ data, type, dark }: LaunchAnalyticsChartProps) {
               nameKey="agency"
               outerRadius="65"
               label
+              isAnimationActive={false}
             />
             <Tooltip contentStyle={tooltipStyle} />
             <Legend

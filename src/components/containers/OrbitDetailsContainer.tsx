@@ -12,7 +12,7 @@ interface OrbitDetailsContainerProps {
 function OrbitDetailsContainer({ mission, status }: OrbitDetailsContainerProps) {
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 shadow-sm self-start min-w-0 transition-colors">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 shadow-sm self-start min-w-0 transition-[background-color,color]">
       {status === 'loading' && <LoadingMessage message="Завантаження даних орбіти…" />}
       {status === 'error' && (
         <ErrorMesage message="Дані орбіти недоступні." />

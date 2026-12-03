@@ -25,7 +25,7 @@ const labelClass =
 const formClass =
   "flex flex-wrap items-end gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 shadow-sm"
 const buttonClass =
-  "border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+  "border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 transition-none"
 const fieldStatusClass =
   "text-xs font-normal text-slate-500 dark:text-slate-400"
 
