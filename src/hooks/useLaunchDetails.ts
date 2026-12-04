@@ -1,11 +1,11 @@
 import { useCallback } from "react"
-import { fetchLaunchById } from "../api/launches"
+import { loadLaunchDetails } from "../api/loadLaunchDetails"
 import { useFetch } from "./useFetch"
 import type { LaunchMission } from "../data/types"
 
 export function useLaunchDetails(id: string) {
     const loader = useCallback(
-        (signal: AbortSignal) => fetchLaunchById(id, signal),
+        (signal: AbortSignal) => loadLaunchDetails(id, signal),
         [id]
     )
 

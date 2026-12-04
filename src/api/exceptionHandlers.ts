@@ -21,8 +21,8 @@ export class RateLimitError extends Error {
 export class HttpError extends Error {
     readonly status: number
 
-    constructor(status: number) {
-        super(`Launch Library 2 повернув помилку HTTP ${status}.`)
+    constructor(status: number, message?: string) {
+        super(message ?? `Launch Library 2 повернув помилку HTTP ${status}.`)
         this.name = 'HttpError'
         this.status = status
     }
