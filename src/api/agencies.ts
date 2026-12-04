@@ -1,45 +1,113 @@
 import type { AgencyOption } from "../data/types"
-import { fetchJson } from "./http"
-import { API_BASE } from "./launches"
-import { INVALID_RESPONSE_MESSAGE, parseAgencyPage } from "./parsers"
+import { runCoalesced, type CoalescedEntry } from "./coalesce"
+import { fetchApiJson } from "./http"
+import { INVALID_RESPONSE_MESSAGE, isRecord } from "./parsers"
 
-let cachedAgencyOptions: AgencyOption[] | null = null
+interface AgenciesSnapshot {
+  savedAt: number
+  data: AgencyOption[]
+}
+
+const STORAGE_KEY = "launch-agencies:v1"
+const AGENCIES_CACHE_DURATION = 24 * 60 * 60 * 1000
+
+let cachedSnapshot: AgenciesSnapshot | null = null
+const inFlight = new Map<string, CoalescedEntry<AgencyOption[]>>()
+
+function isValidAgencyOptionList(raw: unknown): raw is AgencyOption[] {
+  return (
+    Array.isArray(raw) &&
+    raw.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.id === "string" &&
+        item.id !== "" &&
+        typeof item.name === "string" &&
+        item.name !== "",
+    )
+  )
+}
+
+function isFresh(
+  snapshot: unknown,
+  nowMs: number,
+): snapshot is AgenciesSnapshot {
+  if (!isRecord(snapshot)) return false
+  if (typeof snapshot.savedAt !== "number" || !Number.isFinite(snapshot.savedAt)) {
+    return false
+  }
+  const age = nowMs - snapshot.savedAt
+  return (
+    age >= 0 &&
+    age < AGENCIES_CACHE_DURATION &&
+    isValidAgencyOptionList(snapshot.data)
+  )
+}
 
 export function getCachedAgencyOptions(): AgencyOption[] | null {
-    return cachedAgencyOptions
+  const nowMs = Date.now()
+
+  if (isFresh(cachedSnapshot, nowMs)) {
+    return cachedSnapshot.data
+  }
+
+  cachedSnapshot = null
+
+  if (typeof window === "undefined") return null
+
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return null
+
+    const parsed: unknown = JSON.parse(raw)
+    if (!isFresh(parsed, nowMs)) return null
+
+    cachedSnapshot = parsed
+    return parsed.data
+  } catch {
+    return null
+  }
 }
 
-export async function loadAgencyOptions(signal: AbortSignal): Promise<AgencyOption[]> {
-    signal.throwIfAborted()
-    if (cachedAgencyOptions !== null) return cachedAgencyOptions
+export async function loadAgencyOptions(
+  signal: AbortSignal,
+): Promise<AgencyOption[]> {
+  signal.throwIfAborted()
 
-    const params = new URLSearchParams({
-        mode: 'list',
-        limit: '100',
-        ordering: 'name',
-    })
+  const cached = getCachedAgencyOptions()
+  if (cached !== null) return cached
 
-    const agenciesById = new Map<string, AgencyOption>()
-    const visitedUrls = new Set<string>()
-    let url: string | null = `${API_BASE}/agencies/?${params}`
+  return await runCoalesced(
+    inFlight,
+    "agencies",
+    signal,
+    async (requestSignal) => {
+      const cachedInsideFlight = getCachedAgencyOptions()
+      if (cachedInsideFlight !== null) return cachedInsideFlight
 
-    while (url !== null) {
-        if (visitedUrls.has(url)) throw new Error(INVALID_RESPONSE_MESSAGE)
-        visitedUrls.add(url)
+      const raw = await fetchApiJson("/api/agencies", requestSignal)
+      requestSignal.throwIfAborted()
 
-        const page = parseAgencyPage(await fetchJson(url, signal), API_BASE)
-        for (const agency of page.results) {
-            if (!agenciesById.has(agency.id)) agenciesById.set(agency.id, agency)
+      if (!isValidAgencyOptionList(raw)) {
+        throw new Error(INVALID_RESPONSE_MESSAGE)
+      }
+
+      const snapshot: AgenciesSnapshot = {
+        savedAt: Date.now(),
+        data: raw,
+      }
+
+      cachedSnapshot = snapshot
+
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot))
+        } catch {
+          // Помилка сховища не перешкоджає показу довідника агенцій.
         }
-        url = page.next
-    }
+      }
 
-    signal.throwIfAborted()
-
-    const options = [...agenciesById.values()].sort(
-        (a, b) => a.name.localeCompare(b.name, 'uk') || Number(a.id) - Number(b.id)
-    )
-    cachedAgencyOptions = options
-    return options
+      return raw
+    },
+  )
 }
-
