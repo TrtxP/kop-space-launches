@@ -1,4 +1,4 @@
-import { ConnectionError, HttpError, JsonError, RateLimitError } from "./exceptionHandlers"
+import { ConnectionError, HttpError, JsonError, RateLimitError } from "./exceptionHandlers.js"
 
 type ProcessEnvGlobal = typeof globalThis & {
     process?: { env?: Record<string, string | undefined> }

@@ -1,8 +1,8 @@
-import type { LaunchMission, LaunchQuery } from "../data/types"
-import { HttpError } from "./exceptionHandlers"
-import { fetchJson } from "./http"
-import { STARTED_STATUS_IDS } from "./launchStatuses"
-import { INVALID_RESPONSE_MESSAGE, parseLaunchMission, parsePage, type ApiPage } from "./parsers"
+import type { LaunchMission, LaunchQuery } from "../data/types.js"
+import { HttpError } from "./exceptionHandlers.js"
+import { fetchJson } from "./http.js"
+import { STARTED_STATUS_IDS } from "./launchStatuses.js"
+import { INVALID_RESPONSE_MESSAGE, parseLaunchMission, parsePage, type ApiPage } from "./parsers.js"
 
 export const API_BASE = 'https://ll.thespacedevs.com/2.3.0'
 
