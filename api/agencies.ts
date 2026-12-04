@@ -1,12 +1,12 @@
-import { RateLimitError } from "../src/api/exceptionHandlers"
-import { fetchAgencyOptions } from "../src/api/fetchAgencies"
-import type { AgencyOption } from "../src/data/types"
+import { RateLimitError } from "../src/api/exceptionHandlers.js"
+import { fetchAgencyOptions } from "../src/api/fetchAgencies.js"
+import type { AgencyOption } from "../src/data/types.js"
 import {
   createErrorResponse,
   createRateLimitResponse,
   runCoalesced,
   type CoalescedEntry,
-} from "./_cache"
+} from "./_cache.js"
 
 interface AgenciesSnapshot {
   savedAt: number

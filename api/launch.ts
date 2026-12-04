@@ -1,13 +1,13 @@
-import { RateLimitError } from "../src/api/exceptionHandlers"
-import { fetchLaunchById } from "../src/api/launches"
-import type { LaunchMission } from "../src/data/types"
+import { RateLimitError } from "../src/api/exceptionHandlers.js"
+import { fetchLaunchById } from "../src/api/launches.js"
+import type { LaunchMission } from "../src/data/types.js"
 import {
   createErrorResponse,
   createRateLimitResponse,
   pruneMapLimit,
   runCoalesced,
   type CoalescedEntry,
-} from "./_cache"
+} from "./_cache.js"
 
 interface LaunchSnapshot {
   savedAt: number

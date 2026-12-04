@@ -1,9 +1,9 @@
-import { RateLimitError } from "../src/api/exceptionHandlers"
+import { RateLimitError } from "../src/api/exceptionHandlers.js"
 export {
   pruneMapLimit,
   runCoalesced,
   type CoalescedEntry,
-} from "../src/api/coalesce"
+} from "../src/api/coalesce.js"
 
 export const NO_STORE_HEADERS: Record<string, string> = {
   "Cache-Control": "no-store",

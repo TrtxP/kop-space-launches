@@ -1,25 +1,25 @@
 import {
   fetchLaunchesThisYear,
   fetchNextLaunch,
-} from "../src/api/launches"
-import { RateLimitError } from "../src/api/exceptionHandlers"
+} from "../src/api/launches.js"
+import { RateLimitError } from "../src/api/exceptionHandlers.js"
 import {
   DASHBOARD_CACHE_DURATION,
   getDashboardCacheKey,
   isFreshDashboardData,
   sortLaunchesByNet,
-} from "../src/api/dashboardShared"
+} from "../src/api/dashboardShared.js"
 import type {
   DashboardData,
   LaunchQuery,
-} from "../src/data/types"
+} from "../src/data/types.js"
 import {
   createErrorResponse,
   createRateLimitResponse,
   pruneMapLimit,
   runCoalesced,
   type CoalescedEntry,
-} from "./_cache"
+} from "./_cache.js"
 
 interface ServerDashboardSnapshot {
   savedAt: number

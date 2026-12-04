@@ -1,5 +1,5 @@
-import type { DashboardData, LaunchMission, LaunchQuery } from "../data/types"
-import { isRecord } from "./parsers"
+import type { DashboardData, LaunchMission, LaunchQuery } from "../data/types.js"
+import { isRecord } from "./parsers.js"
 
 export const DASHBOARD_CACHE_DURATION = 10 * 60 * 1000
 
